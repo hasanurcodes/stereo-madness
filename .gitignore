@@ -1,0 +1,9 @@
+lib/
+include/
+
+*.o
+*.exe
+*.dll
+*.so
+*.obj
+*.pdb
