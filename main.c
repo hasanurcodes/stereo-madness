@@ -2,6 +2,7 @@
 
 #define SCREEN_W 1280
 #define SCREEN_H 720
+#define GROUND_Y 570
 
 int main() {
     // Initialization
@@ -19,9 +20,10 @@ int main() {
         // Draw
         BeginDrawing();
 
-        ClearBackground(RAYWHITE);
-
-        DrawText("Congrats! You created your first window!", SCREEN_W/3, SCREEN_H/2 - 10, 20, LIGHTGRAY);
+        // Background + Floor + Separator
+        DrawRectangleGradientV(0, 0, SCREEN_W, SCREEN_H, (Color){12, 68, 185, 255}, (Color){4, 28, 90, 255});
+        DrawRectangle(0, GROUND_Y, SCREEN_W, SCREEN_H - GROUND_Y, (Color){6, 32, 105, 255});
+        DrawLineEx((Vector2){0, GROUND_Y}, (Vector2){SCREEN_W, GROUND_Y}, 3.0f, WHITE);
 
         EndDrawing();
     }
